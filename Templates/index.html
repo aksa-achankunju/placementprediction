@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Prediction Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- HEADER                        -->
+<!-- ============================= -->
+
+<header class="topbar">
+
+    <h1>Placement Prediction Dashboard</h1>
+
+</header>
+
+
+<!-- ============================= -->
+<!-- MAIN LAYOUT                   -->
+<!-- ============================= -->
+
+<div class="layout">
+
+
+    <!-- ========================= -->
+    <!-- SIDEBAR                   -->
+    <!-- ========================= -->
+
+    <nav class="sidebar">
+
+        <ul>
+
+            <li>
+
+                <a href="{{ url_for('index') }}"
+                   class="menu-item
+                   {% if active == 'none' %}active{% endif %}">
+
+                    🏠 Dashboard
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('data_loading') }}"
+                   class="menu-item
+                   {% if active == 'data-loading' %}active{% endif %}">
+
+                    📁 Data Loading
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('preprocessing') }}"
+                   class="menu-item
+                   {% if active == 'preprocessing' %}active{% endif %}">
+
+                    ⚙️ Preprocessing
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('eda') }}"
+                   class="menu-item
+                   {% if active == 'eda' %}active{% endif %}">
+
+                    📈 EDA
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('model_training') }}"
+                   class="menu-item
+                   {% if active == 'model-training' %}active{% endif %}">
+
+                    🤖 Model Training
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('prediction') }}"
+                   class="menu-item
+                   {% if active == 'prediction' %}active{% endif %}">
+
+                    🎯 Prediction
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ========================= -->
+    <!-- MAIN CONTENT              -->
+    <!-- ========================= -->
+
+    <main class="content">
+
+
+        <!-- ===================== -->
+        <!-- DASHBOARD              -->
+        <!-- ===================== -->
+
+        {% if active == 'none' %}
+
+            <h2>Welcome 👋</h2>
+
+            <p>
+                Welcome to the Placement Prediction Machine Learning
+                Dashboard.
+            </p>
+
+
+            <div class="dashboard-cards">
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📊
+                    </div>
+
+                    <div class="card-title">
+                        Dataset
+                    </div>
+
+                    <div class="card-value">
+                        50K+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🧹
+                    </div>
+
+                    <div class="card-title">
+                        Preprocessing
+                    </div>
+
+                    <div class="card-value">
+                        Ready
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🤖
+                    </div>
+
+                    <div class="card-title">
+                        Model
+                    </div>
+
+                    <div class="card-value">
+                        Ready
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🎯
+                    </div>
+
+                    <div class="card-title">
+                        Prediction
+                    </div>
+
+                    <div class="card-value">
+                        Ready
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <h3>Project Workflow</h3>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📁
+                    </div>
+
+                    <div class="card-title">
+                        Step 1
+                    </div>
+
+                    <div class="card-value">
+                        Data Loading
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        ⚙️
+                    </div>
+
+                    <div class="card-title">
+                        Step 2
+                    </div>
+
+                    <div class="card-value">
+                        Preprocessing
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📈
+                    </div>
+
+                    <div class="card-title">
+                        Step 3
+                    </div>
+
+                    <div class="card-value">
+                        EDA
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🤖
+                    </div>
+
+                    <div class="card-title">
+                        Step 4
+                    </div>
+
+                    <div class="card-value">
+                        Training
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ===================== -->
+        <!-- DATA LOADING           -->
+        <!-- ===================== -->
+
+        {% if active == 'data-loading' %}
+
+            <h2>📁 Data Loading</h2>
+
+            <p>
+                Dataset information and preview.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if summary %}
+
+                <h3>Dataset Summary</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📊
+                        </div>
+
+                        <div class="card-title">
+                            Number of Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ summary.n_rows }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📋
+                        </div>
+
+                        <div class="card-title">
+                            Number of Columns
+                        </div>
+
+                        <div class="card-value">
+                            {{ summary.n_cols }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🧹
+                        </div>
+
+                        <div class="card-title">
+                            Duplicate Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ duplicate_count }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            ⚠️
+                        </div>
+
+                        <div class="card-title">
+                            Missing Values
+                        </div>
+
+                        <div class="card-value">
+
+                            {{
+                                summary.missing_counts.values()
+                                | sum
+                            }}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <h3>Column Information</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Column</th>
+
+                                <th>Data Type</th>
+
+                                <th>Missing Values</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for col in summary.columns %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ col }}
+                                    </td>
+
+                                    <td>
+                                        {{ summary.dtypes[col] }}
+                                    </td>
+
+                                    <td>
+                                        {{ summary.missing_counts[col] }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <h3>Preview - First 10 Rows</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                {% for col in summary.columns %}
+
+                                    <th>
+                                        {{ col }}
+                                    </th>
+
+                                {% endfor %}
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for row in summary.preview %}
+
+                                <tr>
+
+                                    {% for col in summary.columns %}
+
+                                        <td>
+                                            {{ row[col] }}
+                                        </td>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <!-- ===================== -->
+        <!-- PREPROCESSING          -->
+        <!-- ===================== -->
+
+        {% if active == 'preprocessing' %}
+
+            <h2>⚙️ Preprocessing</h2>
+
+            <p>
+                Data cleaning and preprocessing results.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if preprocessing %}
+
+                <h3>Preprocessing Summary</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📊
+                        </div>
+
+                        <div class="card-title">
+                            Original Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.original_rows }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📋
+                        </div>
+
+                        <div class="card-title">
+                            Original Columns
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.original_columns }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🧹
+                        </div>
+
+                        <div class="card-title">
+                            Duplicates Removed
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.duplicates_removed }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            ⚠️
+                        </div>
+
+                        <div class="card-title">
+                            Missing Values
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.missing_values_remaining }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <h3>Preprocessing Operations</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Operation</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+                                <td>Duplicate Removal</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Missing Value Handling</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Categorical Data Identification</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Numerical Data Identification</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <h3>Final Dataset</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📊
+                        </div>
+
+                        <div class="card-title">
+                            Final Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.final_rows }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📋
+                        </div>
+
+                        <div class="card-title">
+                            Final Columns
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.final_columns }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🔤
+                        </div>
+
+                        <div class="card-title">
+                            Categorical Columns
+                        </div>
+
+                        <div class="card-value">
+                            {{ preprocessing.categorical_columns_encoded }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <!-- ===================== -->
+        <!-- EDA                    -->
+        <!-- ===================== -->
+
+        {% if active == 'eda' %}
+
+            <h2>📈 Exploratory Data Analysis</h2>
+
+            <p>
+                Explore the structure and characteristics
+                of the placement dataset.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if eda %}
+
+                <h3>EDA Overview</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📊
+                        </div>
+
+                        <div class="card-title">
+                            Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.rows }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📋
+                        </div>
+
+                        <div class="card-title">
+                            Columns
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.columns }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🔢
+                        </div>
+
+                        <div class="card-title">
+                            Numerical
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.numerical_count }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🔤
+                        </div>
+
+                        <div class="card-title">
+                            Categorical
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.categorical_count }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <h3>Numerical Columns</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Column</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for column in eda.numerical_columns %}
+
+                                <tr>
+                                    <td>
+                                        {{ column }}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <h3>Categorical Columns</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Column</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for column in eda.categorical_columns %}
+
+                                <tr>
+                                    <td>
+                                        {{ column }}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <h3>Descriptive Statistics</h3>
+
+
+                {% if eda.statistics %}
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    {% for column in eda.statistics[0].keys() %}
+
+                                        <th>
+                                            {{ column }}
+                                        </th>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for row in eda.statistics %}
+
+                                    <tr>
+
+                                        {% for value in row.values() %}
+
+                                            <td>
+                                                {{ value }}
+                                            </td>
+
+                                        {% endfor %}
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% endif %}
+
+
+                <h3>Data Quality</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🧹
+                        </div>
+
+                        <div class="card-title">
+                            Duplicate Rows
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.duplicate_count }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            ⚠️
+                        </div>
+
+                        <div class="card-title">
+                            Missing Values
+                        </div>
+
+                        <div class="card-value">
+                            {{ eda.summary.missing_count }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <!-- ===================== -->
+        <!-- MODEL TRAINING         -->
+        <!-- ===================== -->
+
+        {% if active == 'model-training' %}
+
+            <h2>🤖 Model Training</h2>
+
+            <p>
+                Train and evaluate the placement prediction model.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if training %}
+
+                <h3>Model Performance</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🤖
+                        </div>
+
+                        <div class="card-title">
+                            Model
+                        </div>
+
+                        <div class="card-value">
+                            Random Forest
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🎯
+                        </div>
+
+                        <div class="card-title">
+                            Accuracy
+                        </div>
+
+                        <div class="card-value">
+                            {{ training.accuracy }}%
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📈
+                        </div>
+
+                        <div class="card-title">
+                            Precision
+                        </div>
+
+                        <div class="card-value">
+                            {{ training.precision }}%
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            📊
+                        </div>
+
+                        <div class="card-title">
+                            F1 Score
+                        </div>
+
+                        <div class="card-value">
+                            {{ training.f1_score }}%
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <h3>Model Information</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Parameter</th>
+                                <th>Value</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Target Column</td>
+
+                                <td>
+                                    {{ training.target_column }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Model</td>
+
+                                <td>
+                                    {{ training.model_name }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Total Rows</td>
+
+                                <td>
+                                    {{ training.total_rows }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Training Rows</td>
+
+                                <td>
+                                    {{ training.training_rows }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Testing Rows</td>
+
+                                <td>
+                                    {{ training.testing_rows }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Number of Features</td>
+
+                                <td>
+                                    {{ training.feature_count }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>Recall</td>
+
+                                <td>
+                                    {{ training.recall }}%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>F1 Score</td>
+
+                                <td>
+                                    {{ training.f1_score }}%
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <h3>Training Status</h3>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Operation</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+                                <td>Dataset Loading</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Duplicate Removal</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Feature Encoding</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Train/Test Split</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Random Forest Training</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Model Evaluation</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>Model Saved</td>
+                                <td>✅ Completed</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <!-- ===================== -->
+        <!-- PREDICTION             -->
+        <!-- ===================== -->
+
+        {% if active == 'prediction' %}
+
+            <h2>🎯 Placement Prediction</h2>
+
+            <p>
+                Enter student information to predict placement.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if prediction_fields %}
+
+                <h3>Student Information</h3>
+
+
+                <div class="table-wrapper">
+
+                    <form method="POST"
+                          action="{{ url_for('prediction') }}">
+
+                        <table class="data-table">
+
+                            <tbody>
+
+                                {% for field in prediction_fields %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>
+                                                {{ field.name }}
+                                            </strong>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if field.type == 'select' %}
+
+                                                <select
+                                                    name="{{ field.name }}"
+                                                    required
+                                                >
+
+                                                    {% for option in field.options %}
+
+                                                        <option value="{{ option }}">
+
+                                                            {{ option }}
+
+                                                        </option>
+
+                                                    {% endfor %}
+
+                                                </select>
+
+                                            {% else %}
+
+                                                <input
+                                                    type="{% if field.type == 'number' %}number{% else %}text{% endif %}"
+                                                    name="{{ field.name }}"
+                                                    value="{% if field.default is defined %}{{ field.default }}{% endif %}"
+                                                    {% if field.type == 'number' %}
+                                                    step="any"
+                                                    {% endif %}
+                                                    required
+                                                >
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+
+                        <br>
+
+
+                        <button
+                            type="submit"
+                            class="menu-item"
+                            style="background:#2563eb;color:white;border:none;cursor:pointer;"
+                        >
+
+                            🎯 Predict Placement
+
+                        </button>
+
+
+                    </form>
+
+                </div>
+
+
+            {% elif not error %}
+
+                <div class="error">
+
+                    Please train the model first from
+                    🤖 Model Training.
+
+                </div>
+
+            {% endif %}
+
+
+            {% if prediction %}
+
+                <h3>Prediction Result</h3>
+
+
+                <div class="dashboard-cards">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🎯
+                        </div>
+
+                        <div class="card-title">
+                            Placement Prediction
+                        </div>
+
+                        <div class="card-value">
+                            {{ prediction.prediction }}
+                        </div>
+
+                    </div>
+
+
+                    {% if prediction.probability is not none %}
+
+                        <div class="card">
+
+                            <div class="card-icon">
+                                📊
+                            </div>
+
+                            <div class="card-title">
+                                Confidence
+                            </div>
+
+                            <div class="card-value">
+                                {{ prediction.probability }}%
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+    </main>
+
+</div>
+
+
+</body>
+
+</html>
